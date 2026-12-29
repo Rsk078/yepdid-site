@@ -3,10 +3,10 @@
 (() => {
   "use strict";
 
-  /* Store links: paste the real URLs here once the app is live; until then the buttons say Soon. */
+  /* Store links. Leave one empty and its button says Soon. */
   const STORE = {
     apple: "https://apps.apple.com/app/id6834288221",
-    google: "",
+    google: "https://play.google.com/store/apps/details?id=com.yepdid.app",
   };
 
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

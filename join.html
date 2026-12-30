@@ -10,9 +10,12 @@
   <link rel="icon" href="/img/favicon-64.png" type="image/png">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
   <!--
-    An invite link (yepdid.com/join?t=…). With the Yepdid app installed (and a build that claims
-    yepdid.com), the phone opens the app and this page never loads. Otherwise:
-    - iPhone: the App Store. After installing, signing in with the invited address shows the invite.
+    An invite link (yepdid.com/join?t=…), shared from the app or in the invite email. With the
+    Yepdid app installed (and a build that claims yepdid.com), the phone opens the app and this
+    page never loads. Otherwise:
+    - iPhone: this page, with the App Store and "Open my invite". An iPhone keeps nothing of the
+      link across an install, so the person has to come back to it (or tap the link again): going
+      straight to the App Store would never tell them. (An email invite is also found by address.)
     - Android: the app if it's there (intent://, also when app links aren't verified), else Play,
       with the token in the install referrer, which the app reads on first open.
     - A computer: both stores, or the web app.
@@ -40,8 +43,7 @@
         openIos: "yepdid://join" + (t ? "?t=" + t : ""),
         web: "https://app.yepdid.com/join" + q,
       };
-      if (ios) location.replace(appStore);
-      else if (android) location.replace(openAndroid);
+      if (android) location.replace(openAndroid);
     })();
   </script>
   <style>
@@ -64,14 +66,14 @@
   <main>
     <img src="/img/apple-touch-icon.png" width="64" height="64" alt="Yepdid">
     <h1>You're invited to Yepdid</h1>
-    <p>Get the app, then sign in with the email address this invite came to. Your invite will be waiting: one tap and you're paired.</p>
+    <p id="how">Get the app, then open this invite link again. One tap and you're paired.</p>
     <div class="buttons">
-      <a class="button" id="open" hidden>Open Yepdid</a>
       <a class="button" id="app-store" hidden>Get it on the App Store</a>
+      <a class="button" id="open" hidden>Open Yepdid</a>
       <a class="button" id="play" hidden>Get it on Google Play</a>
       <a class="quiet" id="web" href="https://app.yepdid.com/join">Or use Yepdid in your browser</a>
     </div>
-    <noscript><p>Turn on JavaScript, or open Yepdid and enter the code from the email.</p></noscript>
+    <noscript><p>Turn on JavaScript, or open Yepdid and enter the code that came with the invite.</p></noscript>
   </main>
   <script>
     (function () {
@@ -86,9 +88,12 @@
         show("open", j.openAndroid);
         show("play", j.play);
       } else if (j.ios) {
+        document.getElementById("how").textContent =
+          "First get the app. Then come back to this page and tap Open my invite.";
+        document.getElementById("app-store").textContent = "1. Get it on the App Store";
+        document.getElementById("open").textContent = "2. Open my invite";
         show("app-store", j.appStore);
         show("open", j.openIos);
-        document.getElementById("open").textContent = "I already have Yepdid";
       } else {
         show("app-store", j.appStore);
         show("play", j.play);
